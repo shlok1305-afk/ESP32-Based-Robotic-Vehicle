@@ -21,7 +21,7 @@ The vehicle features a self-fabricated wooden chassis and an Android-based wirel
 - Forward, backward, left and right movement
 - Four-motor drive system
 - Custom wooden chassis
-- Rechargeable LiPo battery power supply
+- Rechargeable lithium battery power supply
 - GPIO expansion board integration
 
 ## Hardware Components
@@ -32,7 +32,7 @@ The vehicle features a self-fabricated wooden chassis and an Android-based wirel
 | ESP32 GPIO Expansion Board | 1 | GPIO accessibility and organised wiring |
 | Johnson Geared DC Motors | 4 | Vehicle movement |
 | BTS7960 Motor Drivers | 2 | Motor direction and power control |
-| 11.1V 3S LiPo Battery Pack | 1 | Power supply |
+| 11.1V 3S Lithium Battery Pack | 1 | Power supply |
 | Wheels | 4 | Vehicle mobility |
 | Wooden Chassis | 1 | Mechanical structure |
 | Connecting Wires | As required | Electrical connections |
@@ -47,21 +47,30 @@ The vehicle features a self-fabricated wooden chassis and an Android-based wirel
 - DC Motor Control
 - Hardware-Software Integration
 
+ 
 ## System Architecture
 
-    Android Mobile Application
-               |
-          Wi-Fi Communication
-               |
-        ESP32 Development Board
-               |
-        GPIO Expansion Board
-               |
-        BTS7960 Motor Drivers
-               |
-       Four Johnson DC Motors
-               |
-          Vehicle Movement
+```mermaid
+flowchart TD
+    A[Android Mobile Application] -->|Wi-Fi| B[ESP32 Development Board]
+    B --> C[GPIO Expansion Board]
+
+    C -->|Motor Control| D[BTS7960 Motor Driver 1]
+    C -->|Motor Control| E[BTS7960 Motor Driver 2]
+
+    D --> F[Johnson Motors - Left Side]
+    E --> G[Johnson Motors - Right Side]
+
+    F --> H[Robotic Vehicle Movement]
+    G --> H
+
+    I[11.1V Rechargeable Lithium Battery] --> J[Power Distribution]
+    J -.-> B
+    J -.-> D
+    J -.-> E
+```
+
+*Motor grouping is assumed; exact GPIO assignments and power distribution are not verified.*
 
 ## Working Principle
 
@@ -70,8 +79,8 @@ The vehicle features a self-fabricated wooden chassis and an Android-based wirel
 3. The microcontroller generates control signals for the BTS7960 motor drivers.
 4. The motor drivers control the operation and direction of the DC motors.
 5. The four motors enable forward, backward, left and right movement of the vehicle.
-6. An 11.1V LiPo battery pack powers the vehicle's electrical system.
-
+6. An 11.1V rechargeable lithium battery pack powers the vehicle's electrical system.
+   
 ## Firmware and Control Interface
 
 The repository includes a reconstructed ESP32 firmware developed using Embedded C/C++ and Arduino IDE.
