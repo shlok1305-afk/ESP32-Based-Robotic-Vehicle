@@ -72,6 +72,32 @@ The vehicle features a self-fabricated wooden chassis and an Android-based wirel
 5. The four motors enable forward, backward, left and right movement of the vehicle.
 6. An 11.1V LiPo battery pack powers the vehicle's electrical system.
 
+## Firmware and Control Interface
+
+The repository includes a reconstructed ESP32 firmware developed using Embedded C/C++ and Arduino IDE.
+
+### Firmware Features
+
+- ESP32 Wi-Fi access point
+- Browser-based mobile control interface
+- Directional movement and stop controls
+- PWM-based motor speed control
+- Dual BTS7960 motor driver interfacing
+- Communication timeout
+- Simulation mode
+
+### Software Requirements
+
+- Arduino IDE
+- ESP32 Arduino Board Package (3.x)
+- WiFi and WebServer libraries
+
+### Source Code
+
+[View ESP32 Firmware](esp32_robot_control.ino)
+
+**Note:** The firmware is a reconstruction of the original project functionality. GPIO assignments are illustrative, and the original Android application has been replaced with a browser-based control interface. Physical motor outputs are disabled by default, and hardware testing is pending.
+
 ## My Contributions
 
 - Mechanical design and fabrication of the wooden chassis.
