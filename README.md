@@ -113,7 +113,34 @@ The vehicle features a self-fabricated wooden chassis and an Android-based wirel
 
 ## Project Gallery
 
-Project photographs and demonstration videos will be added.
+### Completed Robotic Vehicle
+
+<img src="robot-prototype.jpg" width="400" alt="Completed robotic vehicle">
+
+*Complete ESP32-based robotic vehicle with integrated electronic components.*
+
+### ESP32 and Motor Driver Integration
+
+<img src="esp32-hardware-integration.jpg" width="400" alt="ESP32 hardware integration">
+
+*ESP32 development board, GPIO expansion board and BTS7960 motor driver integration.*
+
+### Motor and Chassis Assembly
+
+<img src="motor-and-chassis-assembly.jpg" width="400" alt="Motor and chassis assembly">
+
+*Four Johnson geared DC motors mounted on a custom-fabricated wooden chassis.*
+
+*All photographs are original frames extracted from the project video.*
+
+## Hardware Walkthrough
+
+
+https://github.com/user-attachments/assets/1c4d116b-8e04-45d0-a4de-33cfa6bfff9a
+
+
+A detailed view of the vehicle's electronic components, wiring, motor mounting and mechanical assembly.
+
 
 ## Developer
 
